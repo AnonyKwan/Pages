@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Man Kit Kwan — CCIE #70146 · Principal Network Test Engineer</title>
+<meta name="description" content="Man Kit Kwan — CCIE #70146, Principal Network Test Engineer at Allied Telesis, Christchurch NZ. Networking, security, automation, AI and everything in between.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛰️</text></svg>">
+<style>
+  :root {
+    --bg: #0b0f17;
+    --bg-soft: #111827;
+    --card: #151d2b;
+    --border: #243044;
+    --text: #e5ecf5;
+    --muted: #93a3b8;
+    --accent: #38bdf8;
+    --accent2: #a78bfa;
+    --green: #34d399;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 15, 23, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: var(--mono); font-weight: 700; color: var(--accent); text-decoration: none; font-size: 1rem; }
+  .logo span { color: var(--muted); }
+  nav ul { display: flex; gap: 22px; list-style: none; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color .2s; }
+  nav a:hover { color: var(--accent); }
+
+  /* Hero */
+  header { padding: 96px 0 72px; position: relative; overflow: hidden; }
+  header::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(600px 300px at 80% 10%, rgba(56,189,248,0.12), transparent 60%),
+      radial-gradient(500px 300px at 10% 80%, rgba(167,139,250,0.10), transparent 60%);
+    pointer-events: none;
+  }
+  .kicker { font-family: var(--mono); color: var(--green); font-size: 0.9rem; margin-bottom: 14px; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin-bottom: 10px; }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .subtitle { font-size: clamp(1.05rem, 2.5vw, 1.35rem); color: var(--muted); max-width: 640px; margin-bottom: 8px; }
+  .location { font-family: var(--mono); color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 11px 22px; border-radius: 8px; text-decoration: none;
+    font-weight: 600; font-size: 0.95rem; transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #0b0f17; }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  /* Sections */
+  section { padding: 72px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 1.7rem; margin-bottom: 8px; }
+  h2 .hash { color: var(--accent); font-family: var(--mono); margin-right: 6px; }
+  .lede { color: var(--muted); margin-bottom: 36px; max-width: 700px; }
+
+  /* Terminal card */
+  .terminal {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    font-family: var(--mono); font-size: 0.88rem; overflow: hidden; margin-top: 36px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  }
+  .term-bar { background: var(--bg-soft); padding: 10px 14px; display: flex; gap: 7px; border-bottom: 1px solid var(--border); }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot:nth-child(1) { background: #f87171; } .dot:nth-child(2) { background: #fbbf24; } .dot:nth-child(3) { background: #34d399; }
+  .term-body { padding: 18px 20px; color: var(--muted); }
+  .term-body .p { color: var(--green); }
+  .term-body .c { color: var(--text); }
+  .term-body .o { color: var(--accent); }
+
+  /* Cards grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+    transition: transform .15s, border-color .15s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card .icon { font-size: 1.6rem; margin-bottom: 12px; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 0.92rem; }
+
+  /* Timeline */
+  .timeline { position: relative; margin-left: 10px; padding-left: 30px; border-left: 2px solid var(--border); }
+  .tl-item { position: relative; padding-bottom: 36px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -37px; top: 6px; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(56,189,248,0.18);
+  }
+  .tl-date { font-family: var(--mono); font-size: 0.8rem; color: var(--green); margin-bottom: 4px; }
+  .tl-item h3 { font-size: 1.1rem; }
+  .tl-org { color: var(--accent); font-size: 0.95rem; margin-bottom: 6px; }
+  .tl-item p { color: var(--muted); font-size: 0.93rem; max-width: 640px; }
+
+  /* Certs */
+  .badges { display: flex; flex-wrap: wrap; gap: 12px; }
+  .badge {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 16px; font-size: 0.9rem; transition: border-color .15s;
+  }
+  .badge:hover { border-color: var(--accent2); }
+  .badge .tag {
+    font-family: var(--mono); font-size: 0.72rem; padding: 2px 8px; border-radius: 99px;
+    background: rgba(56,189,248,0.12); color: var(--accent); white-space: nowrap;
+  }
+  .badge .tag.ai { background: rgba(167,139,250,0.14); color: var(--accent2); }
+  .badge .tag.sec { background: rgba(52,211,153,0.12); color: var(--green); }
+  .badge.ccie { border-color: #fbbf24; box-shadow: 0 0 14px rgba(251,191,36,0.15); font-weight: 600; }
+  .badge.ccie .tag { background: rgba(251,191,36,0.15); color: #fbbf24; }
+
+  /* Two-col */
+  .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .lang-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 0.95rem; }
+  .lang-row:last-child { border-bottom: none; }
+  .lang-row span:last-child { color: var(--muted); font-size: 0.85rem; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 56px 0; text-align: center; }
+  footer h2 { margin-bottom: 12px; }
+  footer p { color: var(--muted); max-width: 540px; margin: 0 auto 28px; }
+  .foot-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 36px; }
+  .micro { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    header { padding: 64px 0 48px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">mankit<span>@kwan:~$</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">What I Do</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certs">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">// hello, world — I'm</div>
+    <h1>Man Kit <span class="grad">Kwan</span></h1>
+    <p class="subtitle">Principal Network Test Engineer at Allied Telesis · CCIE #70146. Trained in AI, fluent in three languages — if it plugs in, boots up, or breaks at 2am, I've probably dealt with it.</p>
+    <div class="location">📍 Christchurch, Canterbury, New Zealand</div>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/mankitkwan/">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/AnonyKwan">GitHub</a>
+      <a class="btn btn-ghost" href="mailto:anonykwan@pm.me">Email Me</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2><span class="hash">#</span>About</h2>
+    <p class="lede">
+      I'm a network engineer who never learned how to stay in one lane. By day I design, test and
+      troubleshoot enterprise networking gear at Allied Telesis. The rest of the time I'm automating
+      things with Python, studying AI, poking at security, or running whatever odd job needs doing —
+      I once ran e-commerce operations for a balloon company, and yes, that's on the résumé.
+      Tech may be exhausting, but I keep showing up anyway.
+    </p>
+    <div class="terminal">
+      <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <div class="term-body">
+        <div><span class="p">mankit@kwan:~$</span> <span class="c">whoami --verbose</span></div>
+        <div><span class="o">role:</span> Principal Network Test Engineer @ Allied Telesis</div>
+        <div><span class="o">range:</span> networking · testing · security · automation · AI · ops</div>
+        <div><span class="o">certs:</span> CCIE #70146 · CCNP Enterprise · CCNA · Fortinet NSE 1 · CS50 ×2 · HarvardX AI</div>
+        <div><span class="o">status:</span> tech-exhausted, still shipping ☕</div>
+        <div><span class="p">mankit@kwan:~$</span> <span class="c">█</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2><span class="hash">#</span>What I Do</h2>
+    <p class="lede">A wide range, on purpose. Depth in networking, breadth in everything around it.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🌐</div>
+        <h3>Network Engineering</h3>
+        <p>Enterprise routing &amp; switching, network design and troubleshooting. CCIE-certified (#70146) and battle-tested on real vendor hardware.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧪</div>
+        <h3>Network Testing &amp; QA</h3>
+        <p>Designing and running test plans for networking products — finding the bugs before customers do, then proving they're fixed.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>Network Security</h3>
+        <p>Security-minded by default. Fortinet NSE certified, with hands-on focus on hardening and securing enterprise infrastructure.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🐍</div>
+        <h3>Automation &amp; Python</h3>
+        <p>Scripting away repetitive work — test automation, tooling, and glue code. If I have to do it three times, it gets automated.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🤖</div>
+        <h3>AI &amp; Machine Learning</h3>
+        <p>Harvard-trained foundations in computer science and artificial intelligence, applied to smarter tooling and problem-solving.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧰</div>
+        <h3>…and Whatever Else</h3>
+        <p>E-commerce operations, documentation, support, the printer nobody else will touch. Generalist energy, specialist standards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2><span class="hash">#</span>Experience</h2>
+    <p class="lede">Five years of climbing the ladder at one of networking's quiet giants.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Nov 2022 — Present</div>
+        <h3>Principal Network Test Engineer</h3>
+        <div class="tl-org">Allied Telesis · Christchurch, NZ</div>
+        <p>Promoted from Senior to Principal — leading network testing and engineering work on enterprise networking products: design validation, complex troubleshooting, and mentoring across the team.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Oct 2021 — Nov 2022</div>
+        <h3>Network Engineer</h3>
+        <div class="tl-org">Allied Telesis · Christchurch, NZ</div>
+        <p>Hands-on testing and verification of routing, switching and security features across the product line.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Nov 2020 — Oct 2021</div>
+        <h3>Graduate Network Engineer</h3>
+        <div class="tl-org">Allied Telesis · Christchurch, NZ</div>
+        <p>Started at the bottom of the rack: learning enterprise networking from the inside, one packet capture at a time.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Oct 2020 — Feb 2021</div>
+        <h3>E-Commerce Operations Specialist</h3>
+        <div class="tl-org">Balloon Party Box · Tauranga, NZ</div>
+        <p>Ran online store operations — proof that "wide range of tasks" isn't just a tagline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <h2><span class="hash">#</span>Certifications</h2>
+    <p class="lede">Collected the hard way — one exam at a time.</p>
+    <div class="badges">
+      <div class="badge ccie"><span class="tag">Cisco</span> CCIE #70146</div>
+      <div class="badge"><span class="tag">Cisco</span> CCNP Enterprise</div>
+      <div class="badge"><span class="tag">Cisco</span> Certified Specialist — Enterprise Advanced Infrastructure Implementation</div>
+      <div class="badge"><span class="tag">Cisco</span> Certified Specialist — Enterprise Core</div>
+      <div class="badge"><span class="tag">Cisco</span> CCNA</div>
+      <div class="badge"><span class="tag sec">Fortinet</span> NSE 1 Network Security Associate</div>
+      <div class="badge"><span class="tag ai">HarvardX</span> Computer Science for Artificial Intelligence</div>
+      <div class="badge"><span class="tag ai">CS50</span> Introduction to Artificial Intelligence with Python</div>
+      <div class="badge"><span class="tag ai">CS50</span> Introduction to Computer Science</div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2><span class="hash">#</span>Education &amp; Languages</h2>
+    <div class="twocol">
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>Wintec — Waikato Institute of Technology</h3>
+        <p>Information Technology · 2017 — 2020<br>Hamilton, New Zealand</p>
+      </div>
+      <div class="card">
+        <div class="icon">🗣️</div>
+        <h3>Languages</h3>
+        <div class="lang-row"><span>Chinese (Mandarin)</span><span>Native / Bilingual</span></div>
+        <div class="lang-row"><span>Cantonese</span><span>Native / Bilingual</span></div>
+        <div class="lang-row"><span>English</span><span>Professional</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get In Touch</h2>
+    <p>Whether it's networking, automation, AI, or a job no one else wants — I'm probably up for it. Tired, but up for it.</p>
+    <div class="foot-links">
+      <a class="btn btn-primary" href="mailto:anonykwan@pm.me">anonykwan@pm.me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/mankitkwan/">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/AnonyKwan">GitHub</a>
+    </div>
+    <div class="micro">© <span id="year"></span> Man Kit Kwan · Built with caffeine and stubbornness · github.darksec.net</div>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
